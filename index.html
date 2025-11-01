@@ -1,0 +1,2163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Luxe Hair Studio - Premium hair salon offering cuts, color, styling and treatments">
+    <meta name="theme-color" content="#d4af37">
+    <title>Luxe Hair Studio | Premium Hair Salon</title>
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" integrity="sha512-DTOQO9RWCH3ppGqcWaEA1BIZOC6xxalwEsw9c2QQeAIftl+Vegovlnee1c9QX4TctnWMn13TZye+giMm8e2LwA==" crossorigin="anonymous" referrerpolicy="no-referrer">
+    
+    <style>
+        /* CSS Reset & Base */
+        *, *::before, *::after {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        :root {
+            --color-primary: #d4af37;
+            --color-primary-dark: #b8941f;
+            --color-secondary: #2c2c2c;
+            --color-accent: #f5f5f5;
+            --color-text: #333;
+            --color-text-light: #666;
+            --color-bg: #ffffff;
+            --font-heading: 'Georgia', 'Times New Roman', serif;
+            --font-body: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, sans-serif;
+            --transition-smooth: cubic-bezier(0.4, 0, 0.2, 1);
+            --shadow-soft: 0 2px 20px rgba(0, 0, 0, 0.08);
+            --shadow-medium: 0 4px 30px rgba(0, 0, 0, 0.12);
+        }
+
+        /* Respect user motion preferences */
+        @media (prefers-reduced-motion: reduce) {
+            *, *::before, *::after {
+                animation-duration: 0.01ms !important;
+                animation-iteration-count: 1 !important;
+                transition-duration: 0.01ms !important;
+                scroll-behavior: auto !important;
+            }
+        }
+
+        html {
+            scroll-behavior: smooth;
+            font-size: 16px;
+        }
+
+        body {
+            font-family: var(--font-body);
+            color: var(--color-text);
+            background: var(--color-bg);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* Skip to main content for accessibility */
+        .skip-link {
+            position: absolute;
+            top: -40px;
+            left: 0;
+            background: var(--color-primary);
+            color: var(--color-secondary);
+            padding: 8px 16px;
+            text-decoration: none;
+            z-index: 100;
+            font-weight: 600;
+        }
+
+        .skip-link:focus {
+            top: 0;
+        }
+
+        /* Header & Navigation */
+        .header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            background: rgba(255, 255, 255, 0.98);
+            backdrop-filter: blur(10px);
+            box-shadow: var(--shadow-soft);
+            z-index: 50;
+            transition: transform 0.3s var(--transition-smooth);
+        }
+
+        .header.hidden {
+            transform: translateY(-100%);
+        }
+
+        .nav-container {
+            max-width: 100%;
+            margin: 0 auto;
+            padding: 0.75rem 1rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        @media (min-width: 768px) {
+            .nav-container {
+                padding: 1rem 2rem;
+            }
+        }
+
+        @media (min-width: 1400px) {
+            .nav-container {
+                padding: 1rem 3rem;
+            }
+        }
+
+        .logo {
+            font-family: var(--font-heading);
+            font-size: 1.25rem;
+            font-weight: 700;
+            color: var(--color-secondary);
+            text-decoration: none;
+            letter-spacing: 0.05em;
+        }
+
+        @media (min-width: 768px) {
+            .logo {
+                font-size: 1.5rem;
+            }
+        }
+
+        .logo span {
+            color: var(--color-primary);
+        }
+
+        .nav {
+            display: flex;
+            gap: 0.5rem;
+            flex-wrap: wrap;
+        }
+
+        .nav a {
+            color: var(--color-text);
+            text-decoration: none;
+            padding: 0.5rem 1rem;
+            border-radius: 4px;
+            transition: all 0.3s var(--transition-smooth);
+            font-size: 0.9rem;
+        }
+
+        @media (min-width: 768px) {
+            .nav {
+                gap: 0.75rem;
+            }
+
+            .nav a {
+                padding: 0.5rem 1.25rem;
+            }
+        }
+
+        .nav a:hover, .nav a:focus {
+            background: var(--color-accent);
+            color: var(--color-primary-dark);
+            outline: none;
+        }
+
+        /* Mobile menu button */
+        .menu-toggle {
+            display: none;
+            background: none;
+            border: 2px solid var(--color-primary);
+            color: var(--color-primary);
+            padding: 0.5rem 1rem;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 0.9rem;
+            font-weight: 600;
+        }
+
+        @media (max-width: 640px) {
+            .menu-toggle {
+                display: block;
+            }
+
+            .nav {
+                position: absolute;
+                top: 100%;
+                left: 0;
+                right: 0;
+                background: var(--color-bg);
+                flex-direction: column;
+                padding: 0;
+                box-shadow: var(--shadow-medium);
+                max-height: 0;
+                overflow: hidden;
+                opacity: 0;
+                visibility: hidden;
+                transition: max-height 0.3s var(--transition-smooth), 
+                            opacity 0.3s var(--transition-smooth),
+                            visibility 0.3s var(--transition-smooth);
+            }
+
+            .nav.active {
+                max-height: 250px;
+                opacity: 1;
+                visibility: visible;
+                padding: 1rem;
+            }
+
+            .nav a {
+                width: 100%;
+                text-align: center;
+            }
+        }
+
+        /* Main Content */
+        main {
+            margin-top: 60px;
+        }
+
+        @media (min-width: 768px) {
+            main {
+                margin-top: 70px;
+            }
+        }
+
+        section {
+            padding: 3rem 1rem;
+            margin: 0 auto;
+        }
+
+        @media (min-width: 768px) {
+            section {
+                padding: 5rem 2rem;
+            }
+        }
+
+        @media (min-width: 1400px) {
+            section {
+                padding: 5rem 3rem;
+            }
+        }
+
+        section > * {
+            max-width: 1200px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        /* Hero Section with Video Background */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+            padding: 2rem 1rem;
+            background-image: url('https://images.pexels.com/photos/3993449/pexels-photo-3993449.jpeg?auto=compress&cs=tinysrgb&w=1920&dpr=1');
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+        }
+
+        .hero-video {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            min-width: 100%;
+            min-height: 100%;
+            width: auto;
+            height: auto;
+            transform: translateX(-50%) translateY(-50%);
+            z-index: 0;
+            object-fit: cover;
+        }
+
+        .hero::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(135deg, rgba(255, 255, 255, 0.92) 0%, rgba(245, 245, 245, 0.88) 100%);
+            z-index: 1;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            animation: fadeInUp 0.8s var(--transition-smooth);
+            max-width: 90%;
+            padding: 1rem;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .hero h1 {
+            font-family: var(--font-heading);
+            font-size: 2rem;
+            line-height: 1.2;
+            margin-bottom: 1rem;
+            color: var(--color-secondary);
+        }
+
+        @media (min-width: 768px) {
+            .hero h1 {
+                font-size: 4rem;
+            }
+        }
+
+        .hero p {
+            font-size: 1rem;
+            color: var(--color-text-light);
+            margin-bottom: 2rem;
+            max-width: 600px;
+        }
+
+        @media (min-width: 768px) {
+            .hero p {
+                font-size: 1.1rem;
+            }
+        }
+
+        .cta-button {
+            display: inline-block;
+            background: var(--color-primary);
+            color: var(--color-secondary);
+            padding: 0.875rem 1.75rem;
+            text-decoration: none;
+            border-radius: 50px;
+            font-weight: 600;
+            transition: all 0.3s var(--transition-smooth);
+            box-shadow: var(--shadow-soft);
+            border: none;
+            cursor: pointer;
+            font-size: 0.95rem;
+        }
+
+        @media (min-width: 768px) {
+            .cta-button {
+                padding: 1rem 2rem;
+                font-size: 1rem;
+            }
+        }
+
+        .cta-button:hover, .cta-button:focus {
+            background: var(--color-primary-dark);
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-medium);
+            outline: 2px solid var(--color-primary);
+            outline-offset: 2px;
+        }
+
+        /* Section Headers */
+        .section-header {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
+        .section-header h2 {
+            font-family: var(--font-heading);
+            font-size: 2rem;
+            color: var(--color-secondary);
+            margin-bottom: 0.5rem;
+        }
+
+        @media (min-width: 768px) {
+            .section-header h2 {
+                font-size: 2.5rem;
+            }
+        }
+
+        .section-header p {
+            color: var(--color-text-light);
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        /* Services Grid */
+        .services {
+            background: var(--color-accent);
+        }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 2rem;
+        }
+
+        @media (min-width: 640px) {
+            .services-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (min-width: 1024px) {
+            .services-grid {
+                grid-template-columns: repeat(3, 1fr);
+            }
+        }
+
+        .service-card {
+            background: var(--color-bg);
+            padding: 2rem;
+            border-radius: 12px;
+            box-shadow: var(--shadow-soft);
+            transition: all 0.3s var(--transition-smooth);
+            opacity: 0;
+            transform: translateY(20px);
+        }
+
+        .service-card.animate {
+            animation: fadeInUp 0.6s var(--transition-smooth) forwards;
+        }
+
+        .service-card:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-medium);
+        }
+
+        .service-icon {
+            width: 60px;
+            height: 60px;
+            background: var(--color-primary);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 1rem;
+            font-size: 1.5rem;
+            color: var(--color-secondary);
+        }
+
+        .service-card h3 {
+            font-family: var(--font-heading);
+            font-size: 1.5rem;
+            margin-bottom: 0.5rem;
+            color: var(--color-secondary);
+        }
+
+        .service-card p {
+            color: var(--color-text-light);
+            margin-bottom: 1rem;
+        }
+
+        .price {
+            font-weight: 600;
+            color: var(--color-primary-dark);
+            font-size: 1.1rem;
+        }
+
+        /* Gallery */
+        .gallery {
+            padding: 3rem 1rem !important;
+        }
+
+        @media (min-width: 768px) {
+            .gallery {
+                padding: 5rem 2rem !important;
+            }
+        }
+
+        @media (min-width: 1400px) {
+            .gallery {
+                padding: 5rem 3rem !important;
+            }
+        }
+
+        .gallery .section-header {
+            padding: 0;
+            margin-bottom: 3rem;
+        }
+
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 1rem;
+            max-width: 1400px !important;
+            margin: 0 auto;
+        }
+
+        @media (min-width: 640px) {
+            .gallery-grid {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 1.5rem;
+            }
+        }
+
+        @media (min-width: 1024px) {
+            .gallery-grid {
+                grid-template-columns: repeat(3, 1fr);
+                gap: 2rem;
+            }
+        }
+
+        @media (min-width: 1400px) {
+            .gallery-grid {
+                grid-template-columns: repeat(4, 1fr);
+                gap: 2rem;
+            }
+        }
+
+        .gallery-item {
+            position: relative;
+            aspect-ratio: 1;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: var(--shadow-soft);
+            cursor: pointer;
+            opacity: 0;
+            transform: scale(0.95);
+        }
+
+        @media (min-width: 640px) {
+            .gallery-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (min-width: 1024px) {
+            .gallery-grid {
+                grid-template-columns: repeat(3, 1fr);
+            }
+        }
+
+        .gallery-item {
+            position: relative;
+            aspect-ratio: 1;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: var(--shadow-soft);
+            cursor: pointer;
+            opacity: 0;
+            transform: scale(0.95);
+        }
+
+        .gallery-item.animate {
+            animation: scaleIn 0.5s var(--transition-smooth) forwards;
+        }
+
+        @keyframes scaleIn {
+            to {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+
+        .gallery-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.3s var(--transition-smooth);
+        }
+
+        .gallery-item:hover img {
+            transform: scale(1.1);
+        }
+
+        .gallery-overlay {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(to top, rgba(0,0,0,0.7) 0%, transparent 100%);
+            display: flex;
+            align-items: flex-end;
+            padding: 1rem;
+            opacity: 0;
+            transition: opacity 0.3s var(--transition-smooth);
+        }
+
+        .gallery-item:hover .gallery-overlay,
+        .gallery-item:focus-within .gallery-overlay {
+            opacity: 1;
+        }
+
+        .gallery-overlay span {
+            color: white;
+            font-weight: 600;
+        }
+
+        /* Testimonials Section */
+        .testimonials {
+            background: var(--color-accent);
+        }
+
+        .testimonials-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 2rem;
+        }
+
+        @media (min-width: 768px) {
+            .testimonials-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (min-width: 1024px) {
+            .testimonials-grid {
+                grid-template-columns: repeat(3, 1fr);
+            }
+        }
+
+        .testimonial-card {
+            background: var(--color-bg);
+            padding: 2rem;
+            border-radius: 12px;
+            box-shadow: var(--shadow-soft);
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+            transition: all 0.3s var(--transition-smooth);
+            opacity: 0;
+            transform: translateY(20px);
+        }
+
+        .testimonial-card.animate {
+            animation: fadeInUp 0.6s var(--transition-smooth) forwards;
+        }
+
+        .testimonial-card:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-medium);
+        }
+
+        .stars {
+            display: flex;
+            gap: 0.25rem;
+            color: var(--color-primary);
+            font-size: 1rem;
+        }
+
+        .testimonial-text {
+            color: var(--color-text);
+            font-style: italic;
+            line-height: 1.7;
+            flex-grow: 1;
+        }
+
+        .testimonial-author {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .testimonial-author img {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 2px solid var(--color-primary);
+        }
+
+        .testimonial-author strong {
+            display: block;
+            color: var(--color-secondary);
+            margin-bottom: 0.25rem;
+        }
+
+        .testimonial-author span {
+            display: block;
+            color: var(--color-text-light);
+            font-size: 0.9rem;
+        }
+
+        /* Meet the Team Section */
+        .team-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 2rem;
+        }
+
+        @media (min-width: 768px) {
+            .team-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (min-width: 1024px) {
+            .team-grid {
+                grid-template-columns: repeat(3, 1fr);
+            }
+        }
+
+        .team-card {
+            background: var(--color-bg);
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: var(--shadow-soft);
+            transition: all 0.3s var(--transition-smooth);
+            opacity: 0;
+            transform: translateY(20px);
+        }
+
+        .team-card.animate {
+            animation: fadeInUp 0.6s var(--transition-smooth) forwards;
+        }
+
+        .team-card:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-medium);
+        }
+
+        .team-image {
+            aspect-ratio: 4/5;
+            overflow: hidden;
+        }
+
+        .team-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.3s var(--transition-smooth);
+        }
+
+        .team-card:hover .team-image img {
+            transform: scale(1.05);
+        }
+
+        .team-info {
+            padding: 1.5rem;
+        }
+
+        .team-info h3 {
+            font-family: var(--font-heading);
+            font-size: 1.5rem;
+            color: var(--color-secondary);
+            margin-bottom: 0.5rem;
+        }
+
+        .team-title {
+            color: var(--color-primary-dark);
+            font-weight: 600;
+            margin-bottom: 1rem;
+            font-size: 0.95rem;
+        }
+
+        .team-bio {
+            color: var(--color-text-light);
+            margin-bottom: 1rem;
+            line-height: 1.6;
+        }
+
+        .team-specialties {
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+        }
+
+        .team-specialties span {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            color: var(--color-text);
+            font-size: 0.9rem;
+        }
+
+        .team-specialties i {
+            color: var(--color-primary);
+            font-size: 0.8rem;
+        }
+
+        /* Before & After Section */
+        .before-after {
+            background: var(--color-accent);
+        }
+
+        .before-after-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 2rem;
+        }
+
+        @media (min-width: 768px) {
+            .before-after-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (min-width: 1024px) {
+            .before-after-grid {
+                grid-template-columns: repeat(3, 1fr);
+            }
+        }
+
+        .transformation-card {
+            background: var(--color-bg);
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: var(--shadow-soft);
+            transition: all 0.3s var(--transition-smooth);
+            opacity: 0;
+            transform: translateY(20px);
+        }
+
+        .transformation-card.animate {
+            animation: fadeInUp 0.6s var(--transition-smooth) forwards;
+        }
+
+        .transformation-card:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-medium);
+        }
+
+        .transformation-images {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 0;
+        }
+
+        .before-image,
+        .after-image {
+            position: relative;
+            aspect-ratio: 3/4;
+            overflow: hidden;
+        }
+
+        .before-image img,
+        .after-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .transformation-images .label {
+            position: absolute;
+            top: 0.75rem;
+            left: 0.75rem;
+            background: rgba(0, 0, 0, 0.7);
+            color: white;
+            padding: 0.25rem 0.75rem;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            z-index: 1;
+        }
+
+        .after-image .label {
+            background: var(--color-primary);
+            color: var(--color-secondary);
+        }
+
+        .transformation-details {
+            padding: 1.5rem;
+        }
+
+        .transformation-details h3 {
+            font-family: var(--font-heading);
+            font-size: 1.3rem;
+            color: var(--color-secondary);
+            margin-bottom: 0.5rem;
+        }
+
+        .transformation-details p {
+            color: var(--color-text-light);
+            margin-bottom: 1rem;
+        }
+
+        .transformation-service {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            background: var(--color-accent);
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            color: var(--color-text);
+            font-weight: 600;
+        }
+
+        .transformation-service i {
+            color: var(--color-primary);
+        }
+
+        /* About Section */
+        .about {
+            background: var(--color-accent);
+        }
+
+        .about-content {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 2rem;
+            align-items: center;
+        }
+
+        @media (min-width: 768px) {
+            .about-content {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+
+        .about-text h3 {
+            font-family: var(--font-heading);
+            font-size: 1.8rem;
+            margin-bottom: 1rem;
+            color: var(--color-secondary);
+        }
+
+        .about-text p {
+            color: var(--color-text-light);
+            margin-bottom: 1rem;
+        }
+
+        .about-image {
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: var(--shadow-medium);
+            aspect-ratio: 4/3;
+        }
+
+        .about-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        /* Contact Section */
+        .contact-content {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 2rem;
+        }
+
+        @media (min-width: 768px) {
+            .contact-content {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+
+        .contact-info {
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+        }
+
+        .contact-item {
+            display: flex;
+            gap: 1rem;
+            align-items: flex-start;
+        }
+
+        .contact-icon {
+            width: 40px;
+            height: 40px;
+            background: var(--color-primary);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            color: var(--color-secondary);
+        }
+
+        .contact-item h3 {
+            font-size: 1rem;
+            margin-bottom: 0.25rem;
+            color: var(--color-secondary);
+        }
+
+        .contact-item p, .contact-item a {
+            color: var(--color-text-light);
+            text-decoration: none;
+        }
+
+        .contact-item a:hover, .contact-item a:focus {
+            color: var(--color-primary-dark);
+            text-decoration: underline;
+        }
+
+        .booking-form {
+            background: var(--color-accent);
+            padding: 2rem;
+            border-radius: 12px;
+            box-shadow: var(--shadow-soft);
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            color: var(--color-secondary);
+            font-weight: 600;
+        }
+
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 0.75rem;
+            border: 2px solid #ddd;
+            border-radius: 8px;
+            font-family: var(--font-body);
+            font-size: 1rem;
+            transition: border-color 0.3s var(--transition-smooth);
+        }
+
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: var(--color-primary);
+        }
+
+        .form-group textarea {
+            resize: vertical;
+            min-height: 120px;
+        }
+
+        /* Footer */
+        .footer {
+            background: var(--color-secondary);
+            color: white;
+            padding: 4rem 1rem 2rem;
+        }
+
+        @media (min-width: 768px) {
+            .footer {
+                padding: 5rem 2rem 2rem;
+            }
+        }
+
+        @media (min-width: 1400px) {
+            .footer {
+                padding: 5rem 3rem 2rem;
+            }
+        }
+
+        .footer-content {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 3rem;
+            margin-bottom: 3rem;
+        }
+
+        @media (min-width: 640px) {
+            .footer-content {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (min-width: 1024px) {
+            .footer-content {
+                grid-template-columns: 1.5fr 1fr 1fr 1fr;
+                gap: 2rem;
+            }
+        }
+
+        .footer-section h3,
+        .footer-section h4 {
+            font-family: var(--font-heading);
+            margin-bottom: 1rem;
+        }
+
+        .footer-logo {
+            font-size: 1.8rem;
+            color: white;
+            margin-bottom: 0.5rem;
+        }
+
+        .footer-logo span {
+            color: var(--color-primary);
+        }
+
+        .footer-tagline {
+            color: rgba(255, 255, 255, 0.8);
+            line-height: 1.6;
+            margin-bottom: 1.5rem;
+            font-style: italic;
+        }
+
+        .footer-section h4 {
+            font-size: 1.1rem;
+            color: var(--color-primary);
+            margin-bottom: 1.5rem;
+            letter-spacing: 0.05em;
+        }
+
+        .footer-links {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 0.75rem;
+        }
+
+        .footer-links a {
+            color: rgba(255, 255, 255, 0.8);
+            text-decoration: none;
+            transition: all 0.3s var(--transition-smooth);
+            display: inline-block;
+        }
+
+        .footer-links a:hover,
+        .footer-links a:focus {
+            color: var(--color-primary);
+            padding-left: 0.5rem;
+        }
+
+        .footer-contact {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+            margin-bottom: 2rem;
+        }
+
+        .footer-contact li {
+            display: flex;
+            gap: 0.75rem;
+            align-items: flex-start;
+            color: rgba(255, 255, 255, 0.8);
+        }
+
+        .footer-contact i {
+            color: var(--color-primary);
+            margin-top: 0.25rem;
+            flex-shrink: 0;
+        }
+
+        .footer-contact a {
+            color: rgba(255, 255, 255, 0.8);
+            text-decoration: none;
+            transition: color 0.3s var(--transition-smooth);
+        }
+
+        .footer-contact a:hover,
+        .footer-contact a:focus {
+            color: var(--color-primary);
+        }
+
+        .footer-hours {
+            background: rgba(255, 255, 255, 0.05);
+            padding: 1rem;
+            border-radius: 8px;
+            border-left: 3px solid var(--color-primary);
+        }
+
+        .footer-hours h5 {
+            color: var(--color-primary);
+            margin-bottom: 0.75rem;
+            font-size: 0.95rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .footer-hours p {
+            color: rgba(255, 255, 255, 0.8);
+            line-height: 1.8;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 1rem;
+            margin-top: 1.5rem;
+        }
+
+        .social-links a {
+            width: 45px;
+            height: 45px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            text-decoration: none;
+            transition: all 0.3s var(--transition-smooth);
+            border: 2px solid transparent;
+        }
+
+        .social-links a:hover, 
+        .social-links a:focus {
+            background: var(--color-primary);
+            color: var(--color-secondary);
+            transform: translateY(-3px);
+            border-color: var(--color-primary);
+        }
+
+        .footer-bottom {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding-top: 2rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 1rem;
+            text-align: center;
+        }
+
+        @media (min-width: 768px) {
+            .footer-bottom {
+                flex-direction: row;
+                justify-content: space-between;
+                text-align: left;
+            }
+        }
+
+        .footer-bottom p {
+            color: rgba(255, 255, 255, 0.6);
+            font-size: 0.9rem;
+        }
+
+        .footer-bottom-links {
+            display: flex;
+            gap: 0.75rem;
+            align-items: center;
+        }
+
+        .footer-bottom-links a {
+            color: rgba(255, 255, 255, 0.6);
+            text-decoration: none;
+            font-size: 0.9rem;
+            transition: color 0.3s var(--transition-smooth);
+        }
+
+        .footer-bottom-links a:hover,
+        .footer-bottom-links a:focus {
+            color: var(--color-primary);
+        }
+
+        .footer-bottom-links .separator {
+            color: rgba(255, 255, 255, 0.3);
+        }
+
+        /* Scroll to Top Button */
+        .scroll-to-top {
+            position: fixed;
+            bottom: 2rem;
+            right: 2rem;
+            width: 50px;
+            height: 50px;
+            background: var(--color-primary);
+            color: var(--color-secondary);
+            border: none;
+            border-radius: 50%;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+            box-shadow: var(--shadow-medium);
+            opacity: 0;
+            visibility: hidden;
+            transform: translateY(20px);
+            transition: all 0.3s var(--transition-smooth);
+            z-index: 40;
+        }
+
+        .scroll-to-top.visible {
+            opacity: 1;
+            visibility: visible;
+            transform: translateY(0);
+        }
+
+        .scroll-to-top:hover,
+        .scroll-to-top:focus {
+            background: var(--color-primary-dark);
+            transform: translateY(-3px);
+            box-shadow: 0 6px 40px rgba(212, 175, 55, 0.4);
+            outline: 2px solid var(--color-primary);
+            outline-offset: 2px;
+        }
+
+        @media (max-width: 768px) {
+            .scroll-to-top {
+                bottom: 1.5rem;
+                right: 1.5rem;
+                width: 45px;
+                height: 45px;
+                font-size: 1rem;
+            }
+        }
+
+        /* View Transition API Support */
+        @supports (view-transition-name: none) {
+            ::view-transition-old(root),
+            ::view-transition-new(root) {
+                animation-duration: 0.3s;
+            }
+        }
+
+        /* Scroll-driven animations - Progressive enhancement */
+        @supports (animation-timeline: scroll()) {
+            @media (prefers-reduced-motion: no-preference) {
+                .reveal-on-scroll {
+                    animation: reveal linear both;
+                    animation-timeline: view();
+                    animation-range: entry 0% cover 30%;
+                }
+
+                @keyframes reveal {
+                    from {
+                        opacity: 0;
+                        transform: translateY(20px);
+                    }
+                    to {
+                        opacity: 1;
+                        transform: translateY(0);
+                    }
+                }
+            }
+        }
+
+        /* Loading state */
+        .loading {
+            position: fixed;
+            inset: 0;
+            background: var(--color-bg);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 100;
+            transition: opacity 0.3s var(--transition-smooth);
+        }
+
+        .loading.hidden {
+            opacity: 0;
+            pointer-events: none;
+        }
+
+        .spinner {
+            width: 50px;
+            height: 50px;
+            border: 4px solid var(--color-accent);
+            border-top-color: var(--color-primary);
+            border-radius: 50%;
+            animation: spin 0.8s linear infinite;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+        /* Utility classes */
+        .sr-only {
+            position: absolute;
+            width: 1px;
+            height: 1px;
+            padding: 0;
+            margin: -1px;
+            overflow: hidden;
+            clip: rect(0, 0, 0, 0);
+            white-space: nowrap;
+            border-width: 0;
+        }
+    </style>
+</head>
+<body>
+    <!-- Skip to main content for screen readers -->
+    <a href="#main-content" class="skip-link">Skip to main content</a>
+
+    <!-- Loading screen -->
+    <div class="loading" id="loading" aria-label="Loading">
+        <div class="spinner"></div>
+    </div>
+
+    <!-- Header -->
+    <header class="header" id="header">
+        <div class="nav-container">
+            <a href="#home" class="logo" aria-label="Luxe Hair Studio Home">
+                Luxe <span>Hair</span>
+            </a>
+            <button class="menu-toggle" id="menuToggle" aria-expanded="false" aria-controls="navigation">
+                Menu
+            </button>
+            <nav class="nav" id="navigation" role="navigation">
+                <a href="#about">About</a>
+                <a href="#services">Services</a>
+                <a href="#gallery">Gallery</a>
+                <a href="#contact">Contact</a>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main id="main-content">
+        <!-- Hero Section with Video Background -->
+        <section class="hero" id="home">
+            <video class="hero-video" autoplay muted loop playsinline aria-hidden="true">
+                <source src="https://videos.pexels.com/video-files/3205238/3205238-uhd_2560_1440_25fps.mp4" type="video/mp4">
+                Your browser does not support the video tag.
+            </video>
+            <div class="hero-content">
+                <h1>Transform Your Look</h1>
+                <p>Experience luxury hair care with our expert stylists. Where artistry meets excellence.</p>
+                <a href="#contact" class="cta-button">Book Your Appointment</a>
+            </div>
+        </section>
+
+        <!-- Services Section -->
+        <section class="services reveal-on-scroll" id="services">
+            <div class="section-header">
+                <h2>Our Services</h2>
+                <p>Premium hair care tailored to your unique style and needs</p>
+            </div>
+            <div class="services-grid">
+                <article class="service-card">
+                    <div class="service-icon" aria-hidden="true">
+                        <i class="fas fa-cut"></i>
+                    </div>
+                    <h3>Haircut & Styling</h3>
+                    <p>Precision cuts and styling for all hair types, from classic to contemporary looks.</p>
+                    <span class="price">From $65</span>
+                </article>
+                <article class="service-card">
+                    <div class="service-icon" aria-hidden="true">
+                        <i class="fas fa-palette"></i>
+                    </div>
+                    <h3>Color Services</h3>
+                    <p>Expert color treatments including highlights, balayage, and full color transformations.</p>
+                    <span class="price">From $120</span>
+                </article>
+                <article class="service-card">
+                    <div class="service-icon" aria-hidden="true">
+                        <i class="fas fa-spa"></i>
+                    </div>
+                    <h3>Hair Treatments</h3>
+                    <p>Rejuvenating treatments to restore health, shine, and vitality to your hair.</p>
+                    <span class="price">From $85</span>
+                </article>
+                <article class="service-card">
+                    <div class="service-icon" aria-hidden="true">
+                        <i class="fas fa-crown"></i>
+                    </div>
+                    <h3>Special Occasions</h3>
+                    <p>Bridal styling, updos, and special event hair design for your memorable moments.</p>
+                    <span class="price">From $150</span>
+                </article>
+                <article class="service-card">
+                    <div class="service-icon" aria-hidden="true">
+                        <i class="fas fa-hand-sparkles"></i>
+                    </div>
+                    <h3>Scalp Care</h3>
+                    <p>Therapeutic scalp treatments and massages for optimal hair health.</p>
+                    <span class="price">From $55</span>
+                </article>
+                <article class="service-card">
+                    <div class="service-icon" aria-hidden="true">
+                        <i class="fas fa-wand-magic-sparkles"></i>
+                    </div>
+                    <h3>Extensions</h3>
+                    <p>Natural-looking hair extensions for length and volume using premium products.</p>
+                    <span class="price">From $300</span>
+                </article>
+            </div>
+        </section>
+
+        <!-- Gallery Section -->
+        <section class="gallery reveal-on-scroll" id="gallery">
+            <div class="section-header">
+                <h2>Our Work</h2>
+                <p>A showcase of our latest transformations and styles</p>
+            </div>
+            <div class="gallery-grid" role="list">
+                <div class="gallery-item" role="listitem" tabindex="0">
+                    <img src="https://images.pexels.com/photos/3065171/pexels-photo-3065171.jpeg?auto=compress&cs=tinysrgb&w=800&h=800&dpr=1" alt="Beautiful blonde balayage hair transformation" loading="lazy">
+                    <div class="gallery-overlay">
+                        <span>Balayage Blonde</span>
+                    </div>
+                </div>
+                <div class="gallery-item" role="listitem" tabindex="0">
+                    <img src="https://images.pexels.com/photos/3065209/pexels-photo-3065209.jpeg?auto=compress&cs=tinysrgb&w=800&h=800&dpr=1" alt="Elegant bridal updo hairstyle" loading="lazy">
+                    <div class="gallery-overlay">
+                        <span>Bridal Updo</span>
+                    </div>
+                </div>
+                <div class="gallery-item" role="listitem" tabindex="0">
+                    <img src="https://images.pexels.com/photos/3617457/pexels-photo-3617457.jpeg?auto=compress&cs=tinysrgb&w=800&h=800&dpr=1" alt="Sleek modern bob haircut" loading="lazy">
+                    <div class="gallery-overlay">
+                        <span>Modern Bob</span>
+                    </div>
+                </div>
+                <div class="gallery-item" role="listitem" tabindex="0">
+                    <img src="https://images.pexels.com/photos/3992876/pexels-photo-3992876.jpeg?auto=compress&cs=tinysrgb&w=800&h=800&dpr=1" alt="Warm caramel highlights" loading="lazy">
+                    <div class="gallery-overlay">
+                        <span>Caramel Highlights</span>
+                    </div>
+                </div>
+                <div class="gallery-item" role="listitem" tabindex="0">
+                    <img src="https://images.pexels.com/photos/3065307/pexels-photo-3065307.jpeg?auto=compress&cs=tinysrgb&w=800&h=800&dpr=1" alt="Textured layered haircut" loading="lazy">
+                    <div class="gallery-overlay">
+                        <span>Textured Layers</span>
+                    </div>
+                </div>
+                <div class="gallery-item" role="listitem" tabindex="0">
+                    <img src="https://images.pexels.com/photos/3993449/pexels-photo-3993449.jpeg?auto=compress&cs=tinysrgb&w=800&h=800&dpr=1" alt="Stunning platinum blonde transformation" loading="lazy">
+                    <div class="gallery-overlay">
+                        <span>Platinum Blonde</span>
+                    </div>
+                </div>
+                <div class="gallery-item" role="listitem" tabindex="0">
+                    <img src="https://images.pexels.com/photos/3065307/pexels-photo-3065307.jpeg?auto=compress&cs=tinysrgb&w=800&h=800&dpr=1" alt="Stylish pixie cut transformation" loading="lazy">
+                    <div class="gallery-overlay">
+                        <span>Pixie Cut</span>
+                    </div>
+                </div>
+                <div class="gallery-item" role="listitem" tabindex="0">
+                    <img src="https://images.pexels.com/photos/3992871/pexels-photo-3992871.jpeg?auto=compress&cs=tinysrgb&w=800&h=800&dpr=1" alt="Long layers with volume" loading="lazy">
+                    <div class="gallery-overlay">
+                        <span>Long Layers</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Testimonials Section -->
+        <section class="testimonials reveal-on-scroll" id="testimonials">
+            <div class="section-header">
+                <h2>What Our Clients Say</h2>
+                <p>Real transformations, real confidence, real results</p>
+            </div>
+            <div class="testimonials-grid">
+                <article class="testimonial-card">
+                    <div class="stars" aria-label="5 star rating">
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                    </div>
+                    <p class="testimonial-text">"Absolutely incredible experience! My stylist understood exactly what I wanted and delivered beyond my expectations. The balayage is perfection and I've received so many compliments!"</p>
+                    <div class="testimonial-author">
+                        <img src="https://images.pexels.com/photos/774909/pexels-photo-774909.jpeg?auto=compress&cs=tinysrgb&w=100&h=100&dpr=1" alt="Sarah M." loading="lazy">
+                        <div>
+                            <strong>Sarah M.</strong>
+                            <span>Color Transformation</span>
+                        </div>
+                    </div>
+                </article>
+                <article class="testimonial-card">
+                    <div class="stars" aria-label="5 star rating">
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                    </div>
+                    <p class="testimonial-text">"Best haircut I've ever had! The attention to detail and professionalism is unmatched. The studio has such a relaxing atmosphere and the team really cares about your hair health."</p>
+                    <div class="testimonial-author">
+                        <img src="https://images.pexels.com/photos/1239291/pexels-photo-1239291.jpeg?auto=compress&cs=tinysrgb&w=100&h=100&dpr=1" alt="Jessica L." loading="lazy">
+                        <div>
+                            <strong>Jessica L.</strong>
+                            <span>Haircut & Style</span>
+                        </div>
+                    </div>
+                </article>
+                <article class="testimonial-card">
+                    <div class="stars" aria-label="5 star rating">
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                    </div>
+                    <p class="testimonial-text">"My wedding hair was absolutely stunning! They made me feel like a princess. Every detail was perfect and it lasted all day and night. Couldn't have asked for better!"</p>
+                    <div class="testimonial-author">
+                        <img src="https://images.pexels.com/photos/1181690/pexels-photo-1181690.jpeg?auto=compress&cs=tinysrgb&w=100&h=100&dpr=1" alt="Emily R." loading="lazy">
+                        <div>
+                            <strong>Emily R.</strong>
+                            <span>Bridal Styling</span>
+                        </div>
+                    </div>
+                </article>
+            </div>
+        </section>
+
+        <!-- Meet the Team Section -->
+        <section class="team reveal-on-scroll" id="team">
+            <div class="section-header">
+                <h2>Meet Our Stylists</h2>
+                <p>Expert artists dedicated to bringing your vision to life</p>
+            </div>
+            <div class="team-grid">
+                <article class="team-card">
+                    <div class="team-image">
+                        <img src="https://images.pexels.com/photos/3065171/pexels-photo-3065171.jpeg?auto=compress&cs=tinysrgb&w=600&dpr=1" alt="Master Stylist Alexandra Chen" loading="lazy">
+                    </div>
+                    <div class="team-info">
+                        <h3>Alexandra Chen</h3>
+                        <p class="team-title">Master Stylist & Color Specialist</p>
+                        <p class="team-bio">15+ years of experience specializing in balayage, ombre, and complex color corrections. Certified in advanced cutting techniques.</p>
+                        <div class="team-specialties">
+                            <span><i class="fas fa-check"></i> Balayage Expert</span>
+                            <span><i class="fas fa-check"></i> Color Correction</span>
+                            <span><i class="fas fa-check"></i> Bridal Styling</span>
+                        </div>
+                    </div>
+                </article>
+                <article class="team-card">
+                    <div class="team-image">
+                        <img src="https://images.pexels.com/photos/3992876/pexels-photo-3992876.jpeg?auto=compress&cs=tinysrgb&w=600&dpr=1" alt="Senior Stylist Marcus Williams" loading="lazy">
+                    </div>
+                    <div class="team-info">
+                        <h3>Marcus Williams</h3>
+                        <p class="team-title">Senior Stylist & Texture Specialist</p>
+                        <p class="team-bio">Expert in all hair types and textures. Specializes in precision cuts, natural hair care, and protective styling.</p>
+                        <div class="team-specialties">
+                            <span><i class="fas fa-check"></i> Precision Cuts</span>
+                            <span><i class="fas fa-check"></i> Natural Hair</span>
+                            <span><i class="fas fa-check"></i> Men's Grooming</span>
+                        </div>
+                    </div>
+                </article>
+                <article class="team-card">
+                    <div class="team-image">
+                        <img src="https://images.pexels.com/photos/3065209/pexels-photo-3065209.jpeg?auto=compress&cs=tinysrgb&w=600&dpr=1" alt="Stylist & Extension Specialist Sofia Rodriguez" loading="lazy">
+                    </div>
+                    <div class="team-info">
+                        <h3>Sofia Rodriguez</h3>
+                        <p class="team-title">Stylist & Extension Specialist</p>
+                        <p class="team-bio">Certified in multiple extension methods including tape-in, micro-link, and fusion. Creates seamless, natural-looking transformations.</p>
+                        <div class="team-specialties">
+                            <span><i class="fas fa-check"></i> Hair Extensions</span>
+                            <span><i class="fas fa-check"></i> Volume Styling</span>
+                            <span><i class="fas fa-check"></i> Updos</span>
+                        </div>
+                    </div>
+                </article>
+            </div>
+        </section>
+
+        <!-- Before & After Section -->
+        <section class="before-after reveal-on-scroll" id="transformations">
+            <div class="section-header">
+                <h2>Transformations</h2>
+                <p>See the stunning results our clients achieve</p>
+            </div>
+            <div class="before-after-grid">
+                <article class="transformation-card">
+                    <div class="transformation-images">
+                        <div class="before-image">
+                            <span class="label">Before</span>
+                            <img src="https://images.pexels.com/photos/3617457/pexels-photo-3617457.jpeg?auto=compress&cs=tinysrgb&w=600&dpr=1" alt="Before transformation" loading="lazy">
+                        </div>
+                        <div class="after-image">
+                            <span class="label">After</span>
+                            <img src="https://images.pexels.com/photos/3065171/pexels-photo-3065171.jpeg?auto=compress&cs=tinysrgb&w=600&dpr=1" alt="After transformation" loading="lazy">
+                        </div>
+                    </div>
+                    <div class="transformation-details">
+                        <h3>Brunette to Blonde</h3>
+                        <p>Full balayage transformation with toning for a natural sun-kissed look.</p>
+                        <span class="transformation-service"><i class="fas fa-palette"></i> Color Services</span>
+                    </div>
+                </article>
+                <article class="transformation-card">
+                    <div class="transformation-images">
+                        <div class="before-image">
+                            <span class="label">Before</span>
+                            <img src="https://images.pexels.com/photos/3992871/pexels-photo-3992871.jpeg?auto=compress&cs=tinysrgb&w=600&dpr=1" alt="Before transformation" loading="lazy">
+                        </div>
+                        <div class="after-image">
+                            <span class="label">After</span>
+                            <img src="https://images.pexels.com/photos/3065307/pexels-photo-3065307.jpeg?auto=compress&cs=tinysrgb&w=600&dpr=1" alt="After transformation" loading="lazy">
+                        </div>
+                    </div>
+                    <div class="transformation-details">
+                        <h3>The Big Chop</h3>
+                        <p>Bold pixie cut transformation with modern styling and texture.</p>
+                        <span class="transformation-service"><i class="fas fa-cut"></i> Haircut & Styling</span>
+                    </div>
+                </article>
+                <article class="transformation-card">
+                    <div class="transformation-images">
+                        <div class="before-image">
+                            <span class="label">Before</span>
+                            <img src="https://images.pexels.com/photos/3065209/pexels-photo-3065209.jpeg?auto=compress&cs=tinysrgb&w=600&dpr=1" alt="Before transformation" loading="lazy">
+                        </div>
+                        <div class="after-image">
+                            <span class="label">After</span>
+                            <img src="https://images.pexels.com/photos/3993449/pexels-photo-3993449.jpeg?auto=compress&cs=tinysrgb&w=600&dpr=1" alt="After transformation" loading="lazy">
+                        </div>
+                    </div>
+                    <div class="transformation-details">
+                        <h3>Platinum Perfection</h3>
+                        <p>Color correction and platinum blonde transformation with care treatments.</p>
+                        <span class="transformation-service"><i class="fas fa-spa"></i> Color & Treatment</span>
+                    </div>
+                </article>
+            </div>
+        </section>
+
+        <!-- About Section -->
+        <section class="about reveal-on-scroll" id="about">
+            <div class="section-header">
+                <h2>About Luxe Hair Studio</h2>
+            </div>
+            <div class="about-content">
+                <div class="about-text">
+                    <h3>Where Passion Meets Expertise</h3>
+                    <p>With over 15 years of experience in the hair industry, our team of certified stylists brings creativity, skill, and dedication to every appointment. We believe that great hair starts with understanding your unique needs and lifestyle.</p>
+                    <p>Using only premium, sustainable products and the latest techniques, we create stunning results that enhance your natural beauty and boost your confidence.</p>
+                    <p>Our intimate studio environment ensures personalized attention and a relaxing experience from consultation to final styling.</p>
+                </div>
+                <div class="about-image">
+                    <img src="https://images.pexels.com/photos/3993449/pexels-photo-3993449.jpeg?auto=compress&cs=tinysrgb&w=1200&dpr=1" alt="Interior of Luxe Hair Studio showcasing modern and elegant salon space" loading="lazy">
+                </div>
+            </div>
+        </section>
+
+        <!-- Contact Section -->
+        <section class="contact reveal-on-scroll" id="contact">
+            <div class="section-header">
+                <h2>Get In Touch</h2>
+                <p>Ready for your transformation? Book your appointment today</p>
+            </div>
+            <div class="contact-content">
+                <div class="contact-info">
+                    <div class="contact-item">
+                        <div class="contact-icon" aria-hidden="true">
+                            <i class="fas fa-map-marker-alt"></i>
+                        </div>
+                        <div>
+                            <h3>Location</h3>
+                            <p>123 Salon Street<br>Downtown, ST 12345</p>
+                        </div>
+                    </div>
+                    <div class="contact-item">
+                        <div class="contact-icon" aria-hidden="true">
+                            <i class="fas fa-phone"></i>
+                        </div>
+                        <div>
+                            <h3>Phone</h3>
+                            <p><a href="tel:+15551234567">(555) 123-4567</a></p>
+                        </div>
+                    </div>
+                    <div class="contact-item">
+                        <div class="contact-icon" aria-hidden="true">
+                            <i class="fas fa-envelope"></i>
+                        </div>
+                        <div>
+                            <h3>Email</h3>
+                            <p><a href="mailto:hello@luxehair.com">hello@luxehair.com</a></p>
+                        </div>
+                    </div>
+                    <div class="contact-item">
+                        <div class="contact-icon" aria-hidden="true">
+                            <i class="fas fa-clock"></i>
+                        </div>
+                        <div>
+                            <h3>Hours</h3>
+                            <p>Tue - Fri: 9am - 7pm<br>Sat: 9am - 5pm<br>Sun - Mon: Closed</p>
+                        </div>
+                    </div>
+                </div>
+
+                <form class="booking-form" id="bookingForm" aria-label="Booking form">
+                    <div class="form-group">
+                        <label for="name">Your Name *</label>
+                        <input type="text" id="name" name="name" required aria-required="true">
+                    </div>
+                    <div class="form-group">
+                        <label for="email">Email *</label>
+                        <input type="email" id="email" name="email" required aria-required="true">
+                    </div>
+                    <div class="form-group">
+                        <label for="phone">Phone</label>
+                        <input type="tel" id="phone" name="phone">
+                    </div>
+                    <div class="form-group">
+                        <label for="service">Service</label>
+                        <select id="service" name="service">
+                            <option value="">Select a service</option>
+                            <option value="haircut">Haircut & Styling</option>
+                            <option value="color">Color Services</option>
+                            <option value="treatment">Hair Treatments</option>
+                            <option value="special">Special Occasions</option>
+                            <option value="scalp">Scalp Care</option>
+                            <option value="extensions">Extensions</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="message">Message</label>
+                        <textarea id="message" name="message" placeholder="Tell us about your desired look or any special requests..."></textarea>
+                    </div>
+                    <button type="submit" class="cta-button">Request Appointment</button>
+                </form>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-section footer-brand">
+                <h3 class="footer-logo">Luxe <span>Hair</span></h3>
+                <p class="footer-tagline">Where luxury meets artistry. Transforming hair, transforming lives.</p>
+                <div class="social-links">
+                    <a href="#" aria-label="Follow us on Instagram" title="Instagram">
+                        <i class="fab fa-instagram"></i>
+                    </a>
+                    <a href="#" aria-label="Follow us on Facebook" title="Facebook">
+                        <i class="fab fa-facebook-f"></i>
+                    </a>
+                    <a href="#" aria-label="Follow us on Pinterest" title="Pinterest">
+                        <i class="fab fa-pinterest-p"></i>
+                    </a>
+                    <a href="#" aria-label="Follow us on TikTok" title="TikTok">
+                        <i class="fab fa-tiktok"></i>
+                    </a>
+                </div>
+            </div>
+
+            <div class="footer-section">
+                <h4>Quick Links</h4>
+                <ul class="footer-links">
+                    <li><a href="#about">About Us</a></li>
+                    <li><a href="#services">Our Services</a></li>
+                    <li><a href="#gallery">Portfolio</a></li>
+                    <li><a href="#testimonials">Client Reviews</a></li>
+                    <li><a href="#team">Meet Our Team</a></li>
+                    <li><a href="#transformations">Transformations</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-section">
+                <h4>Services</h4>
+                <ul class="footer-links">
+                    <li><a href="#services">Haircuts & Styling</a></li>
+                    <li><a href="#services">Color Services</a></li>
+                    <li><a href="#services">Hair Treatments</a></li>
+                    <li><a href="#services">Special Occasions</a></li>
+                    <li><a href="#services">Scalp Care</a></li>
+                    <li><a href="#services">Extensions</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-section">
+                <h4>Visit Us</h4>
+                <ul class="footer-contact">
+                    <li>
+                        <i class="fas fa-map-marker-alt"></i>
+                        <span>123 Salon Street<br>Downtown, ST 12345</span>
+                    </li>
+                    <li>
+                        <i class="fas fa-phone"></i>
+                        <a href="tel:+15551234567">(555) 123-4567</a>
+                    </li>
+                    <li>
+                        <i class="fas fa-envelope"></i>
+                        <a href="mailto:hello@luxehair.com">hello@luxehair.com</a>
+                    </li>
+                </ul>
+                <div class="footer-hours">
+                    <h5><i class="fas fa-clock"></i> Hours</h5>
+                    <p>Tue - Fri: 9am - 7pm<br>
+                    Saturday: 9am - 5pm<br>
+                    Sun - Mon: Closed</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="footer-bottom">
+            <p>&copy; 2025 Luxe Hair Studio. All rights reserved.</p>
+            <div class="footer-bottom-links">
+                <a href="#privacy">Privacy Policy</a>
+                <span class="separator">•</span>
+                <a href="#terms">Terms of Service</a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scroll to Top Button -->
+    <button class="scroll-to-top" id="scrollToTop" aria-label="Scroll to top">
+        <i class="fas fa-arrow-up"></i>
+    </button>
+
+    <script>
+        // Strict mode for better error catching
+        'use strict';
+
+        // Wait for DOM to be fully loaded
+        document.addEventListener('DOMContentLoaded', () => {
+            // Initialize all features
+            initMobileMenu();
+            initScrollHeader();
+            initSmoothScroll();
+            initFormHandling();
+            initIntersectionObserver();
+            initViewTransitions();
+            initScrollToTop();
+            hideLoading();
+        });
+
+        // Mobile menu toggle
+        function initMobileMenu() {
+            const menuToggle = document.getElementById('menuToggle');
+            const nav = document.getElementById('navigation');
+
+            if (!menuToggle || !nav) return;
+
+            menuToggle.addEventListener('click', () => {
+                const isExpanded = menuToggle.getAttribute('aria-expanded') === 'true';
+                menuToggle.setAttribute('aria-expanded', !isExpanded);
+                nav.classList.toggle('active');
+                menuToggle.textContent = isExpanded ? 'Menu' : 'Close';
+            });
+
+            // Close menu when clicking nav links
+            nav.querySelectorAll('a').forEach(link => {
+                link.addEventListener('click', () => {
+                    nav.classList.remove('active');
+                    menuToggle.setAttribute('aria-expanded', 'false');
+                    menuToggle.textContent = 'Menu';
+                });
+            });
+        }
+
+        // Hide/show header on scroll
+        function initScrollHeader() {
+            const header = document.getElementById('header');
+            let lastScroll = 0;
+            const scrollThreshold = 100;
+
+            window.addEventListener('scroll', () => {
+                const currentScroll = window.pageYOffset;
+
+                if (currentScroll <= scrollThreshold) {
+                    header.classList.remove('hidden');
+                    return;
+                }
+
+                if (currentScroll > lastScroll && currentScroll > scrollThreshold) {
+                    header.classList.add('hidden');
+                } else {
+                    header.classList.remove('hidden');
+                }
+
+                lastScroll = currentScroll;
+            }, { passive: true });
+        }
+
+        // Smooth scroll for anchor links
+        function initSmoothScroll() {
+            document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+                anchor.addEventListener('click', function (e) {
+                    const href = this.getAttribute('href');
+                    if (href === '#') return;
+
+                    e.preventDefault();
+                    const target = document.querySelector(href);
+                    
+                    if (target) {
+                        const headerOffset = 80;
+                        const elementPosition = target.getBoundingClientRect().top;
+                        const offsetPosition = elementPosition + window.pageYOffset - headerOffset;
+
+                        window.scrollTo({
+                            top: offsetPosition,
+                            behavior: 'smooth'
+                        });
+                    }
+                });
+            });
+        }
+
+        // Form handling
+        function initFormHandling() {
+            const form = document.getElementById('bookingForm');
+            
+            if (!form) return;
+
+            form.addEventListener('submit', (e) => {
+                e.preventDefault();
+                
+                // Get form data
+                const formData = new FormData(form);
+                const data = Object.fromEntries(formData);
+
+                // Validate required fields
+                if (!data.name || !data.email) {
+                    alert('Please fill in all required fields.');
+                    return;
+                }
+
+                // In a real implementation, this would send data to a server
+                console.log('Form submitted:', data);
+                
+                // Show success message
+                alert('Thank you! Your appointment request has been received. We\'ll contact you soon to confirm.');
+                
+                // Reset form
+                form.reset();
+            });
+        }
+
+        // Intersection Observer for animations
+        function initIntersectionObserver() {
+            // Check if IntersectionObserver is supported
+            if (!('IntersectionObserver' in window)) {
+                // Fallback: show all elements immediately
+                document.querySelectorAll('.service-card, .gallery-item, .testimonial-card, .team-card, .transformation-card').forEach(el => {
+                    el.classList.add('animate');
+                });
+                return;
+            }
+
+            const observerOptions = {
+                threshold: 0.1,
+                rootMargin: '0px 0px -50px 0px'
+            };
+
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach((entry, index) => {
+                    if (entry.isIntersecting) {
+                        // Add staggered delay for cards
+                        setTimeout(() => {
+                            entry.target.classList.add('animate');
+                        }, index * 100);
+                        observer.unobserve(entry.target);
+                    }
+                });
+            }, observerOptions);
+
+            // Observe all animated cards
+            document.querySelectorAll('.service-card, .gallery-item, .testimonial-card, .team-card, .transformation-card').forEach(el => {
+                observer.observe(el);
+            });
+        }
+
+        // View Transitions API with fallback
+        function initViewTransitions() {
+            // Check for View Transitions API support
+            if (!document.startViewTransition) {
+                // Fallback: use regular navigation
+                return;
+            }
+
+            // Add smooth transitions between navigation
+            document.querySelectorAll('a[href^="#"]').forEach(link => {
+                link.addEventListener('click', (e) => {
+                    // Only apply to hash navigation
+                    if (link.getAttribute('href') === '#') return;
+
+                    const href = link.getAttribute('href');
+                    const target = document.querySelector(href);
+                    
+                    if (!target) return;
+
+                    e.preventDefault();
+
+                    // Use View Transition API
+                    document.startViewTransition(() => {
+                        const headerOffset = 80;
+                        const elementPosition = target.getBoundingClientRect().top;
+                        const offsetPosition = elementPosition + window.pageYOffset - headerOffset;
+
+                        window.scrollTo({
+                            top: offsetPosition,
+                            behavior: 'smooth'
+                        });
+                    });
+                });
+            });
+        }
+
+        // Hide loading screen
+        function hideLoading() {
+            const loading = document.getElementById('loading');
+            if (!loading) return;
+
+            // Hide after a short delay to ensure content is ready
+            setTimeout(() => {
+                loading.classList.add('hidden');
+                // Remove from DOM after transition
+                setTimeout(() => {
+                    loading.remove();
+                }, 300);
+            }, 500);
+        }
+
+        // Scroll to top button
+        function initScrollToTop() {
+            const scrollToTopBtn = document.getElementById('scrollToTop');
+            if (!scrollToTopBtn) return;
+
+            // Show/hide button based on scroll position
+            window.addEventListener('scroll', () => {
+                if (window.pageYOffset > 300) {
+                    scrollToTopBtn.classList.add('visible');
+                } else {
+                    scrollToTopBtn.classList.remove('visible');
+                }
+            }, { passive: true });
+
+            // Scroll to top on click
+            scrollToTopBtn.addEventListener('click', () => {
+                window.scrollTo({
+                    top: 0,
+                    behavior: 'smooth'
+                });
+            });
+        }
+
+        // Keyboard navigation for gallery items
+        document.querySelectorAll('.gallery-item').forEach(item => {
+            item.addEventListener('keydown', (e) => {
+                if (e.key === 'Enter' || e.key === ' ') {
+                    e.preventDefault();
+                    // In a real implementation, this would open a modal/lightbox
+                    console.log('Gallery item activated:', item);
+                }
+            });
+        });
+
+        // Performance: Use requestIdleCallback for non-critical tasks
+        if ('requestIdleCallback' in window) {
+            requestIdleCallback(() => {
+                // Preload critical images
+                const images = document.querySelectorAll('img[loading="lazy"]');
+                images.forEach(img => {
+                    const observer = new IntersectionObserver((entries) => {
+                        entries.forEach(entry => {
+                            if (entry.isIntersecting) {
+                                img.loading = 'eager';
+                                observer.disconnect();
+                            }
+                        });
+                    });
+                    observer.observe(img);
+                });
+            });
+        }
+
+        // Error handling for images
+        document.querySelectorAll('img').forEach(img => {
+            img.addEventListener('error', function() {
+                console.warn('Image failed to load:', this.src);
+                // Fallback to placeholder
+                this.style.background = '#f0f0f0';
+            });
+        });
+
+        // Error handling for video
+        const video = document.querySelector('.hero-video');
+        if (video) {
+            video.addEventListener('error', function() {
+                console.warn('Video failed to load');
+                // Hide video and show static background
+                this.style.display = 'none';
+            });
+        }
+
+        // Console message for developers
+        console.log('%cLuxe Hair Studio', 'font-size: 24px; font-weight: bold; color: #d4af37;');
+        console.log('%cWebsite crafted with care', 'font-size: 12px; color: #666;');
+    </script>
+</body>
+</html>
